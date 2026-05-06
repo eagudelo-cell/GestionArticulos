@@ -1,0 +1,23 @@
+<?php
+
+include("conexion.php");
+
+$id = $_POST['id'];
+$nombre = $_POST['nombre'];
+$marca = $_POST['marca'];
+$cantidad = $_POST['cantidad'];
+$bodega = $_POST['bodega'];
+
+$sql = "UPDATE articulo
+SET
+nombre='$nombre',
+marca='$marca',
+cantidad='$cantidad',
+bodega='$bodega'
+WHERE id=$id";
+
+mysqli_query($conexion, $sql);
+
+header("Location: index.php");
+
+?>
